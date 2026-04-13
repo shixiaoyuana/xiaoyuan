@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>过零丁洋 · 古诗微课 | 随机题库练习</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #fef7e8;
+            background-image: radial-gradient(circle at 10% 20%, rgba(210, 180, 140, 0.08) 2%, transparent 2.5%);
+            background-size: 28px 28px;
+            font-family: 'Segoe UI', '华文楷书', 'Microsoft YaHei', '宋体', 'Georgia', serif;
+            color: #3e2c1f;
+            padding: 2rem 1.5rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(255, 250, 240, 0.85);
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(1px);
+            overflow: hidden;
+            border: 1px solid #e7dbbc;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #fff1df 0%, #fbe6cf 100%);
+            padding: 2rem 2rem 1.8rem;
+            text-align: center;
+            border-bottom: 3px solid #d9b48b;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            letter-spacing: 6px;
+            color: #8b5a2b;
+            text-shadow: 2px 2px 3px rgba(0,0,0,0.05);
+            font-weight: 600;
+        }
+
+        .hero .sub {
+            font-size: 1rem;
+            color: #b47c48;
+            margin-top: 0.5rem;
+            border-top: 1px dashed #e2c5a0;
+            display: inline-block;
+            padding-top: 0.5rem;
+        }
+
+        .poem-block {
+            background: #fffef7;
+            margin: 1rem 2rem;
+            padding: 1.5rem 1.8rem;
+            border-radius: 32px;
+            box-shadow: 0 6px 14px rgba(100, 70, 40, 0.08);
+            border: 1px solid #f0e2cf;
+        }
+
+        .poem-title {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #aa7a3c;
+            border-left: 6px solid #dbb067;
+            padding-left: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .original-poem {
+            font-family: '华文楷书', 'KaiTi', 'Georgia', serif;
+            font-size: 1.25rem;
+            line-height: 2rem;
+            background: #fcf8ef;
+            padding: 1rem 1.5rem;
+            border-radius: 28px;
+            color: #4e3a28;
+            white-space: pre-line;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .annotation {
+            background: #f7efdf;
+            margin-top: 1.2rem;
+            padding: 1rem 1.4rem;
+            border-radius: 24px;
+            font-size: 0.95rem;
+            color: #5a3f28;
+            line-height: 1.55;
+        }
+
+        .annotation strong {
+            color: #b4652a;
+        }
+
+        .questions-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 1.2rem;
+            padding: 0 0.2rem;
+        }
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            color: #7b582e;
+        }
+        .btn-refresh {
+            background: #dabb84;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #4a2e18;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .btn-refresh:hover {
+            background: #c9a65f;
+            transform: scale(0.97);
+            color: #2d1e0e;
+        }
+        .question-stats {
+            font-size: 0.8rem;
+            background: #ece1cf;
+            padding: 4px 12px;
+            border-radius: 30px;
+            color: #5e401f;
+        }
+
+        .questions-area {
+            padding: 0.5rem 2rem 2rem 2rem;
+        }
+
+        .question-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: 0.2s;
+            border-left: 8px solid #deb887;
+        }
+
+        .question-text {
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-bottom: 0.9rem;
+            color: #3a2c1c;
+            padding-right: 0.5rem;
+        }
+
+        .options-area {
+            margin: 0.8rem 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            background: #faf3e6;
+            padding: 0.2rem 0.7rem;
+            border-radius: 40px;
+        }
+
+        .fill-input {
+            padding: 0.5rem 0.9rem;
+            border-radius: 60px;
+            border: 1px solid #d6bd93;
+            background: #fffcf5;
+            width: 70%;
+            min-width: 180px;
+            font-size: 0.9rem;
+        }
+
+        .action-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 12px;
+            align-items: center;
+        }
+
+        .btn-check {
+            background: #c2a15b;
+            border: none;
+            padding: 6px 18px;
+            border-radius: 40px;
+            color: white;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.85rem;
+        }
+
+        .btn-check:hover {
+            background: #a47e42;
+            transform: scale(0.97);
+        }
+
+        .feedback {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            padding: 6px 12px;
+            border-radius: 30px;
+            background: #f4ede2;
+            color: #4a3924;
+        }
+
+        .feedback.correct {
+            background: #d9e6c3;
+            color: #2d5a2b;
+            border-left: 4px solid #6f9e3f;
+        }
+
+        .feedback.wrong {
+            background: #ffe1da;
+            color: #b13e3e;
+            border-left: 4px solid #c75c5c;
+        }
+
+        @media (max-width: 780px) {
+            body {
+                padding: 1rem;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .fill-input {
+                width: 100%;
+            }
+            .questions-header {
+                flex-direction: column;
+                gap: 12px;
+                align-items: flex-start;
+            }
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            padding: 1rem;
+            color: #bb9a6e;
+            border-top: 1px solid #eedfcb;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1>📜 过零丁洋</h1>
+        <div class="sub">文天祥 · 南宋 · 千古绝唱</div>
+    </div>
+
+    <div class="poem-block">
+        <div class="poem-title">🔖 微课·诗韵赏析</div>
+        <div class="original-poem">
+            辛苦遭逢起一经，干戈寥落四周星。<br>
+            山河破碎风飘絮，身世浮沉雨打萍。<br>
+            惶恐滩头说惶恐，零丁洋里叹零丁。<br>
+            人生自古谁无死，留取丹心照汗青。
+        </div>
+        <div class="annotation">
+            <strong>📖 译解：</strong> 回想早年由科举入仕历尽苦辛，如今战火消歇已熬过了四个周星。国家危在旦夕恰如狂风中的柳絮，个人身世坎坷似雨中浮萍。惶恐滩的惨败让我至今依然惶恐，零丁洋身陷元虏可叹孤苦零丁。人生自古以来有谁能够长生不死？我要留一片爱国的丹心映照史册。<br>
+            <strong>✨ 核心：</strong> 舍生取义，民族气节；“惶恐”“零丁”双关妙用，气势磅礴，光照汗青。
+        </div>
+    </div>
+
+    <div class="questions-area">
+        <div class="questions-header">
+            <div class="section-title">
+                <span>✍️ 课后习题 · 智能题库</span>
+                <span class="question-stats" id="statsLabel">每次随机5题</span>
+            </div>
+            <button class="btn-refresh" id="refreshBtn">🔄 换一批题目</button>
+        </div>
+        <div id="questionsList" class="questions-list">
+            <!-- 动态渲染习题卡片 -->
+        </div>
+    </div>
+
+    <footer>《过零丁洋》微课 · 随机抽题练习 | 点击“换一批”获得新的一组题目，反复巩固</footer>
+</div>
+
+<script>
+    // ---------- 扩充题库（过零丁洋相关 17 道优质题目）----------
+    const MASTER_BANK = [
+        {
+            id: "q1",
+            type: "choice",
+            text: "《过零丁洋》中“人生自古谁无死，留取丹心照汗青”体现了诗人怎样的精神？",
+            options: ["对国家的忠诚和视死如归", "对家乡的思念", "对个人前途的迷茫", "对统治者的不满"],
+            answer: "对国家的忠诚和视死如归",
+            explanation: "慷慨激昂，表现了文天祥舍生取义、以死明志的爱国精神与民族气节。"
+        },
+        {
+            id: "q2",
+            type: "fill",
+            text: "填空：山河破碎风飘絮，_______________。",
+            options: null,
+            answer: "身世浮沉雨打萍",
+            explanation: "以柳絮和浮萍比喻国势危亡与个人坎坷，对仗工整，沉痛哀恸。"
+        },
+        {
+            id: "q3",
+            type: "judge",
+            text: "判断：“惶恐滩头说惶恐，零丁洋里叹零丁”中“惶恐”“零丁”既是地名，又暗喻诗人内心的孤苦忧虑。",
+            options: null,
+            answer: "正确",
+            explanation: "正确，这里运用了双关的修辞，一语双关，情景交融。"
+        },
+        {
+            id: "q4",
+            type: "choice",
+            text: "文天祥是哪个朝代的历史人物？",
+            options: ["唐代", "北宋", "南宋", "元代"],
+            answer: "南宋",
+            explanation: "文天祥是南宋末年抗元名臣、爱国诗人。"
+        },
+        {
+            id: "q5",
+            type: "fill",
+            text: "名句默写：惶恐滩头说惶恐，_______________。",
+            options: null,
+            answer: "零丁洋里叹零丁",
+            explanation: "运用地名与心境双关，感叹孤苦伶仃与国事危难。"
+        },
+        {
+            id: "q6",
+            type: "choice",
+            text: "《过零丁洋》中“干戈寥落四周星”的“四周星”指的是什么？",
+            options: ["四颗星星", "四年时间", "四面星宿", "一种兵器"],
+            answer: "四年时间",
+            explanation: "“四周星”指四周年，文天祥从起兵抗元到被俘恰是四年。"
+        },
+        {
+            id: "q7",
+            type: "choice",
+            text: "下列哪一项对“山河破碎风飘絮”的赏析最恰当？",
+            options: ["以柳絮飘飞喻国家支离破碎", "描写春日凄美景色", "表现诗人个人感情细腻", "暗指统治者昏庸"],
+            answer: "以柳絮飘飞喻国家支离破碎",
+            explanation: "运用比喻，将破碎的山河比作风中飘散的柳絮，形象沉痛。"
+        },
+        {
+            id: "q8",
+            type: "judge",
+            text: "判断：文天祥在《过零丁洋》中表达了自己贪生怕死、愿意投降元朝的思想。",
+            options: null,
+            answer: "错误",
+            explanation: "恰恰相反，诗人表达了视死如归、忠诚报国的坚定决心。"
+        },
+        {
+            id: "q9",
+            type: "fill",
+            text: "补全诗句：人生自古谁无死？_______________。",
+            options: null,
+            answer: "留取丹心照汗青",
+            explanation: "千古名句，激励了无数仁人志士为理想献身。"
+        },
+        {
+            id: "q10",
+            type: "choice",
+            text: "“零丁洋”位于今天哪个省份附近？",
+            options: ["广东", "福建", "浙江", "海南"],
+            answer: "广东",
+            explanation: "零丁洋（今伶仃洋）位于广东省珠江口外。"
+        },
+        {
+            id: "q11",
+            type: "choice",
+            text: "《过零丁洋》中运用双关手法，既指地名又抒发情感的词语是？",
+            options: ["干戈", "丹心", "惶恐、零丁", "汗青"],
+            answer: "惶恐、零丁",
+            explanation: "“惶恐滩”“零丁洋”双关诗人惶恐孤苦的心境。"
+        },
+        {
+            id: "q12",
+            type: "judge",
+            text: "判断：“留取丹心照汗青”中“汗青”原指古代书写用的竹简，这里代指史册。",
+            options: null,
+            answer: "正确",
+            explanation: "汗青指竹简烤干后写字，后引申为史册，诗人愿以赤诚之心照耀史册。"
+        },
+        {
+            id: "q13",
+            type: "fill",
+            text: "《过零丁洋》中概括诗人个人战乱生涯的句子是：辛苦遭逢起一经，_______________。",
+            options: null,
+            answer: "干戈寥落四周星",
+            explanation: "回忆早年科举入仕及四年抗元经历。"
+        },
+        {
+            id: "q14",
+            type: "choice",
+            text: "文天祥写《过零丁洋》时，正被元军押解经过零丁洋，他写下此诗是为了：",
+            options: ["表明宁死不屈的志向", "请求元朝释放", "感叹风景秀丽", "写给家人"],
+            answer: "表明宁死不屈的志向",
+            explanation: "面对元朝劝降，文天祥以诗明志，展现民族气节。"
+        },
+        {
+            id: "q15",
+            type: "fill",
+            text: "“惶恐滩头说惶恐”中的“惶恐滩”是文天祥曾经兵败的地方，位于________省。",
+            options: null,
+            answer: "江西",
+            explanation: "惶恐滩在江西省万安县，是赣江十八滩之一，文天祥曾在此败退。"
+        },
+        {
+            id: "q16",
+            type: "choice",
+            text: "下列对《过零丁洋》赏析不正确的一项是？",
+            options: ["颔联比喻贴切，感伤国势危亡", "颈联巧用地名双关，构思巧妙", "尾联直抒胸臆，慷慨激昂", "全诗格调低沉颓废，充满绝望"],
+            answer: "全诗格调低沉颓废，充满绝望",
+            explanation: "全诗悲壮沉痛但尾联气势磅礴，充满舍生取义的豪情，绝非绝望颓废。"
+        },
+        {
+            id: "q17",
+            type: "judge",
+            text: "判断：文天祥在被俘后最终被迫投降元朝，并担任了高官。",
+            options: null,
+            answer: "错误",
+            explanation: "文天祥始终拒绝投降，最终从容就义，保持忠烈。"
+        }
+    ];
+
+    const DISPLAY_COUNT = 5;
+    let currentQuestions = [];
+
+    function getRandomQuestions(count) {
+        const total = MASTER_BANK.length;
+        let actualCount = Math.min(count, total);
+        const shuffled = [...MASTER_BANK];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        return shuffled.slice(0, actualCount);
+    }
+
+    function refreshQuestions() {
+        currentQuestions = getRandomQuestions(DISPLAY_COUNT);
+        renderQuestions();
+        const statsSpan = document.getElementById("statsLabel");
+        if (statsSpan) {
+            statsSpan.textContent = `当前${currentQuestions.length}题 | 总库${MASTER_BANK.length}题`;
+        }
+    }
+
+    function escapeHtml(str) {
+        if (!str) return "";
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function normalizeString(str) {
+        if (!str) return "";
+        return str.replace(/[，,。？!；;、：""''《》\s]/g, '').toLowerCase().trim();
+    }
+
+    function isAnswerCorrect(question, userAnswer) {
+        if (!userAnswer && userAnswer !== 0) return false;
+        if (question.type === "fill") {
+            const normUser = normalizeString(userAnswer);
+            const normCorrect = normalizeString(question.answer);
+            return normUser === normCorrect;
+        } else if (question.type === "judge") {
+            return userAnswer === question.answer;
+        } else if (question.type === "choice") {
+            return userAnswer === question.answer;
+        }
+        return false;
+    }
+
+    function renderQuestions() {
+        const container = document.getElementById("questionsList");
+        if (!container) return;
+        container.innerHTML = "";
+
+        if (!currentQuestions.length) {
+            container.innerHTML = "<div style='padding:2rem;text-align:center;background:#f9efdf;border-radius:28px;'>📭 暂无题目，请刷新重试。</div>";
+            return;
+        }
+
+        currentQuestions.forEach(question => {
+            const card = document.createElement("div");
+            card.className = "question-card";
+
+            const qTextDiv = document.createElement("div");
+            qTextDiv.className = "question-text";
+            qTextDiv.innerHTML = `<span style="font-weight:bold;">📌 ${escapeHtml(question.text)}</span>`;
+            card.appendChild(qTextDiv);
+
+            const inputArea = document.createElement("div");
+            inputArea.className = "options-area";
+
+            if (question.type === "choice" && question.options && question.options.length) {
+                question.options.forEach(opt => {
+                    const label = document.createElement("label");
+                    label.className = "option-item";
+                    const radio = document.createElement("input");
+                    radio.type = "radio";
+                    radio.name = `choice_${question.id}`;
+                    radio.value = opt;
+                    label.appendChild(radio);
+                    label.appendChild(document.createTextNode(opt));
+                    inputArea.appendChild(label);
+                });
+            } 
+            else if (question.type === "judge") {
+                const trueLabel = document.createElement("label");
+                trueLabel.className = "option-item";
+                const radioTrue = document.createElement("input");
+                radioTrue.type = "radio";
+                radioTrue.name = `judge_${question.id}`;
+                radioTrue.value = "正确";
+                trueLabel.appendChild(radioTrue);
+                trueLabel.appendChild(document.createTextNode("正确"));
+                inputArea.appendChild(trueLabel);
+                
+                const falseLabel = document.createElement("label");
+                falseLabel.className = "option-item";
+                const radioFalse = document.createElement("input");
+                radioFalse.type = "radio";
+                radioFalse.name = `judge_${question.id}`;
+                radioFalse.value = "错误";
+                falseLabel.appendChild(radioFalse);
+                falseLabel.appendChild(document.createTextNode("错误"));
+                inputArea.appendChild(falseLabel);
+            }
+            else if (question.type === "fill") {
+                const input = document.createElement("input");
+                input.type = "text";
+                input.placeholder = "请输入答案...";
+                input.className = "fill-input";
+                inputArea.appendChild(input);
+            }
+
+            card.appendChild(inputArea);
+
+            const btnGroup = document.createElement("div");
+            btnGroup.className = "action-btns";
+            const checkBtn = document.createElement("button");
+            checkBtn.textContent = "✓ 核对答案";
+            checkBtn.className = "btn-check";
+            const feedbackDiv = document.createElement("div");
+            feedbackDiv.className = "feedback";
+            feedbackDiv.textContent = "等待作答...";
+
+            checkBtn.addEventListener("click", () => {
+                let userAnswer = "";
+                if (question.type === "choice") {
+                    const selectedRadio = inputArea.querySelector(`input[type="radio"]:checked`);
+                    userAnswer = selectedRadio ? selectedRadio.value : "";
+                } 
+                else if (question.type === "judge") {
+                    const selectedRadio = inputArea.querySelector(`input[type="radio"]:checked`);
+                    userAnswer = selectedRadio ? selectedRadio.value : "";
+                }
+                else if (question.type === "fill") {
+                    const inputField = inputArea.querySelector("input");
+                    userAnswer = inputField ? inputField.value.trim() : "";
+                }
+
+                if (!userAnswer && userAnswer !== 0) {
+                    feedbackDiv.textContent = "⚠️ 请先作答再核对！";
+                    feedbackDiv.className = "feedback wrong";
+                    return;
+                }
+
+                const correct = isAnswerCorrect(question, userAnswer);
+                if (correct) {
+                    feedbackDiv.innerHTML = `✅ 回答正确！ ${question.explanation ? `解析：${escapeHtml(question.explanation)}` : ''}`;
+                    feedbackDiv.className = "feedback correct";
+                } else {
+                    let correctAnswerDisplay = question.answer;
+                    feedbackDiv.innerHTML = `❌ 回答错误。 正确答案：${escapeHtml(correctAnswerDisplay)}。 ${question.explanation ? `解析：${escapeHtml(question.explanation)}` : ''}`;
+                    feedbackDiv.className = "feedback wrong";
+                }
+            });
+
+            btnGroup.appendChild(checkBtn);
+            card.appendChild(btnGroup);
+            card.appendChild(feedbackDiv);
+            container.appendChild(card);
+        });
+    }
+
+    function init() {
+        refreshQuestions();
+        const refreshBtn = document.getElementById("refreshBtn");
+        if (refreshBtn) {
+            refreshBtn.addEventListener("click", () => {
+                refreshQuestions();
+                document.querySelector('.questions-area')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        }
+    }
+
+    init();
+</script>
+</body>
+</html>
